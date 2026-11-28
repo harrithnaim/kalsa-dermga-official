@@ -24,6 +24,10 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/pjs-700.woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/kd-chrome.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap">
+<link rel="stylesheet" href="assets/home-v2.css">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:title" content="Kalsa Dermaga | Malaysian Brands and Business Software">
@@ -37,8 +41,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div style="width:100%;overflow-x:hidden;background:var(--color-bg);">
-
+<div class="hv2" style="width:100%;overflow-x:clip;">
   <header class="stickynav kdh" style="color:#fff;">
     <div class="wrapx">
       <nav class="kdh-bar" aria-label="Main">
@@ -74,44 +77,78 @@
       </div>
     </div>
   </header>
-
   <div id="main"></div>
-
   <section class="hero">
-
     <div class="hero-canvas" aria-hidden="true"
          data-plate="assets/hero-base.webp" data-horizon="0.574" data-focus="0.50"
          data-focus-x-narrow="0.42">
       <canvas id="heroWaves"></canvas>
     </div>
-    <div class="wrapx" style="position:relative;z-index:1;padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(56px,8vw,104px);">
-      <div style="max-width:920px;">
-        <div class="pill rise" style="--d:0ms;margin-bottom:26px;">
-          <span class="dot-live"></span> Kuantan · Shah Alam <b>Est. 2026</b>
+    <div class="bubbles" aria-hidden="true"></div>
+    <div class="wrapx" style="position:relative;z-index:2;padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(70px,9vw,130px);">
+      <div class="hero-grid">
+        <div style="max-width:760px;">
+          <div class="pill rise" style="--d:0ms;margin-bottom:26px;">
+            <span class="dot-live"></span> Kuantan · Shah Alam <b>Est. 2026</b>
+          </div>
+          <h1 class="rise" style="--d:110ms;margin:0 0 24px;">
+            Kalsa Dermaga.<br><span class="gradtext">Apps that run real businesses.</span>
+          </h1>
+          <p class="lede rise" style="--d:210ms;max-width:640px;margin:0 0 34px;">
+            We build booking, ordering, point-of-sale and club apps in Kuantan, and run them every day
+            at our own campsite, spa and partner food court before we sell them to you. We also advise
+            ship agencies at Kuantan Port and send Pahang products to Indonesia.
+          </p>
+          <div class="rise" style="--d:300ms;display:flex;gap:14px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,56px);">
+            <a href="platforms.html" class="btn btn-primary" data-ins="home:software">Software for your business</a>
+            <a href="#book" class="btn btn-outline-light" data-ins="home:book">Book or order online</a>
+          </div>
+          <div class="statrow rise" style="--d:390ms;max-width:720px;">
+            <div class="stat"><div class="n"><span data-count="7" data-suffix="">7</span></div><div class="l">Brands &amp; ventures</div></div>
+            <div class="stat"><div class="n"><span data-count="2">2</span></div><div class="l">Offices in Malaysia</div></div>
+            <div class="stat"><div class="n"><span data-count="6">6</span></div><div class="l">Sectors we operate in</div></div>
+            <div class="stat"><div class="n">24/7</div><div class="l">Platforms online</div></div>
+          </div>
+          <a class="scrollcue rise" style="--d:480ms;" href="#wegotyou"><i aria-hidden="true"></i> Scroll to explore</a>
         </div>
-        <h1 class="rise" style="--d:110ms;margin:0 0 24px;">
-          Kalsa Dermaga.<br><span class="gradtext">Apps that run real businesses.</span>
-        </h1>
-        <p class="lede rise" style="--d:210ms;max-width:640px;margin:0 0 34px;">
-          We build booking, ordering, point-of-sale and club apps in Kuantan, and run them every day
-          at our own campsite, spa and partner food court before we sell them to you. We also advise
-          ship agencies at Kuantan Port and send Pahang products to Indonesia.
-        </p>
-        <div class="rise" style="--d:300ms;display:flex;gap:14px;flex-wrap:wrap;margin-bottom:clamp(44px,6vw,72px);">
-          <a href="platforms.html" class="btn btn-primary" data-ins="home:software">Software for your business</a>
-          <a href="#book" class="btn btn-outline-light" data-ins="home:book">Book or order online</a>
-        </div>
-        <div class="statrow rise" style="--d:390ms;max-width:720px;">
-          <div class="stat"><div class="n"><span data-count="7" data-suffix="">7</span></div><div class="l">Brands &amp; ventures</div></div>
-          <div class="stat"><div class="n"><span data-count="2">2</span></div><div class="l">Offices in Malaysia</div></div>
-          <div class="stat"><div class="n"><span data-count="6">6</span></div><div class="l">Sectors we operate in</div></div>
-          <div class="stat"><div class="n">24/7</div><div class="l">Platforms online</div></div>
+        <div class="adwrap">
+          <div class="hero-note hand" aria-hidden="true">made in Kuantan
+      <svg viewBox="0 0 60 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6c14 2 30 10 36 30"/><path d="M32 30l8 8 6-10"/></svg>
+    </div>
+        <a class="adcard rise" style="--d:520ms;" href="gameon-launch.html" data-ins="home:ad-gameon">
+          <div class="adimg"><img src="assets/og-gameon-launch.jpg" alt="GameOn Play: join an open game" width="1200" height="630"><span class="adtag"><i></i>New</span></div>
+          <div class="adbody">
+            <b>Want to play? Just join.</b>
+            <span>Football, futsal, badminton, pickleball and more. Take a spot in an open game and make new friends.</span>
+            <span class="adgo">Find a game <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
         </div>
       </div>
     </div>
+    <div class="hero-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path fill="#f7f3ec" d="M0 70C160 20 300 10 470 46s300 74 520 40 330-80 450-56v100H0z"/><path fill="#f7f3ec" opacity=".45" d="M0 40C200 90 380 80 560 50s360-60 540-20 260 60 340 40v60H0z"/></svg>
+    </div>
   </section>
-
-  <div style="background:#fff;border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent);padding:22px 0;">
+  <section class="swing" id="wegotyou" aria-label="What we can do for your business">
+    <div class="wrapx">
+      <div class="swing-card reveal-s">
+        <div class="swing-brand"><img src="assets/kd-logo.svg" alt="" width="60" height="35"><small>Apps that run real businesses</small></div>
+        <div class="swing-pivot" aria-hidden="true"><div class="swing-arm"><div class="swing-tile"><img src="assets/kd-logo.svg" alt="" width="60" height="35"></div></div></div>
+        <div>
+          <p class="swing-kicker">Running a business in Malaysia?</p>
+          <h2 class="swing-line" aria-live="polite"><span class="q">Whatever you run,</span><span class="a">we got you.</span></h2>
+          <div class="swing-go">
+            <a class="btn btn-primary swing-link" href="#contact" data-ins="home:swing">Talk to us <span aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-secondary" href="https://wa.me/60123454520" target="_blank" rel="noopener" data-ins="home:swing-wa">WhatsApp 012-345 4520</a>
+          </div>
+          <div class="swing-dots" aria-label="Choose a product"></div>
+        </div>
+        <div class="swing-foot">Payments · Ordering · Bookings · Teams · Shipping</div>
+      </div>
+    </div>
+  </section>
+  <div style="background:var(--sand);border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent);padding:22px 0;">
     <div class="marquee">
       <div class="marquee-track">
         <span class="marquee-item" style="--vc:var(--v-pay)"><i></i>Kalsa Pay</span>
@@ -124,7 +161,142 @@
       </div>
     </div>
   </div>
-
+  <section id="about" class="sec collage-sec">
+    <div class="boatpath" style="top:10px;" aria-hidden="true">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M760 120C900 40 1040 150 1170 70s200-40 250-60"/><g class="boat"><path d="M-14-2h28l-6 9h-16z" fill="#0a7880"/><path d="M0-2v-16l10 14z" fill="#f59f00"/></g></svg>
+    </div>
+    <div class="wrapx collage-grid">
+      <div class="collage reveal-l">
+        <figure class="c1"><img src="assets/lms-hero.webp" alt="Children at a Little Marine Scientists shoreline session in Kuantan" width="1400" height="1050" loading="lazy"></figure>
+        <figure class="c2"><img src="assets/el-medina-reception.webp" alt="Reception at El Medina Spa and Recovery, Seksyen 7, Shah Alam" width="1400" height="778" loading="lazy"></figure>
+        <figure class="c3"><img src="assets/sportsclub.webp" alt="Members of Our Sports Club at a weekly session" width="1400" height="793" loading="lazy"></figure>
+        <figure class="c4"><img src="assets/lms-carousel-2.webp" alt="Children examining the oyster rocks at low tide" width="1200" height="900" loading="lazy"></figure>
+        <div class="stamp" aria-hidden="true">
+          <svg viewBox="0 0 104 104"><defs><path id="stampc" d="M52 52m-40 0a40 40 0 1 1 80 0a40 40 0 1 1-80 0"/></defs><text font-size="9.5" font-weight="800" letter-spacing="2.2" fill="#fff"><textPath href="#stampc">BUILT IN KUANTAN · USED BY US FIRST ·</textPath></text></svg>
+          <span><b>7</b>brands</span>
+        </div>
+        <svg class="doodle" viewBox="0 0 90 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 30c10-14 20-14 28 0s18 14 28 0 20-14 26 0"/><path d="M4 46c10-14 20-14 28 0s18 14 28 0 20-14 26 0"/></svg>
+      </div>
+      <div class="reveal-r" style="--d:120ms;">
+        <div class="eyebrow">Who we are</div>
+        <h2 style="margin:0 0 20px;">A Malaysian group that builds for <span class="serif-i">the people it serves.</span></h2>
+        <p class="lede" style="margin:0 0 16px;">
+          Kalsa Dermaga Sdn Bhd is based in Kuantan, Pahang, with a branch in Shah Alam,
+          Selangor. We start and run our own businesses, and we build the technology
+          behind them.
+        </p>
+        <p class="lede" style="margin:0 0 8px;">
+          Each business started with a problem our own team faced, such as a canteen queue full
+          of loose coins, a parcel that needed to get home, or staff who needed somewhere to
+          recover after work. We build a small first version, use it ourselves and improve it
+          before we offer it to anyone else.
+        </p>
+        <div class="values">
+          <div><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i>Built in Malaysia</div>
+          <div><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12z"/><path d="M9 21v-6h6v6"/></svg></i>Used at our own brands first</div>
+          <div><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></svg></i>Runs on the phone you have</div>
+          <div><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg></i>Support in BM &amp; English</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="pstory" id="story" aria-label="Our story, from ships to apps">
+    <div class="pstory-head wrapx">
+      <div class="eyebrow" style="color:#7fe3dd;">From the port to your counter</div>
+      <h2>One team, <span class="serif-i" style="color:#7fe3dd;">six ways</span> to run your business.</h2>
+      <p>Scroll, and watch it take shape.</p>
+    </div>
+    <div class="pstory-sticky" aria-hidden="true"><canvas id="pcanvas"></canvas>
+      <div class="pstory-rail"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="pstory-steps wrapx">
+      <article class="pstep" data-shape="ship"><div class="box">
+        <span class="num">01 · where we started</span>
+        <h3>Ships &amp; <em>landbridge</em></h3>
+        <p>Kalsa Dermaga began as a digital shipping agency and single-bill landbridge operator between Kuantan Port and Port Klang. Port calls are booked and tracked on our Portcalls app.</p>
+        <a href="shipping.html">Shipping &amp; landbridge <span aria-hidden="true">&rarr;</span></a>
+      </div></article>
+      <article class="pstep" data-shape="card"><div class="box">
+        <span class="num">02 · Kalsa Pay</span>
+        <h3>Tap, and it's <em>paid</em></h3>
+        <p>Children tap an NFC wristband at the school canteen; parents top up, set limits and see every purchase. For factories and offices, it becomes a staff meal card with salary deduction.</p>
+        <a href="kalsa-pay.html">See Kalsa Pay <span aria-hidden="true">&rarr;</span></a>
+      </div></article>
+      <article class="pstep" data-shape="phone"><div class="box">
+        <span class="num">03 · ORDERje</span>
+        <h3>Scan, order, <em>buzz</em></h3>
+        <p>One QR code for every outlet in a food court. Customers order and pay once, and their phone buzzes when the food is ready.</p>
+        <a href="orderje.html">See ORDERje <span aria-hidden="true">&rarr;</span></a>
+      </div></article>
+      <article class="pstep" data-shape="calendar"><div class="box">
+        <span class="num">04 · BookJe &amp; KDserve</span>
+        <h3>Booked, never <em>double-booked</em></h3>
+        <p>Futsal courts, halls, chalets, boat trips and our own Heningan Campsite take bookings and deposits online. Spas, barbers and salons run appointments and commission on KDserve.</p>
+        <a href="platforms.html">See the booking apps <span aria-hidden="true">&rarr;</span></a>
+      </div></article>
+      <article class="pstep" data-shape="ball"><div class="box">
+        <span class="num">05 · Pre-Match GameOn</span>
+        <h3>Game <em>on</em></h3>
+        <p>One link for your team's matches. Players sign up, pick a position and pay, with a waiting list and man of the match voting.</p>
+        <a href="gameon.html">See GameOn <span aria-hidden="true">&rarr;</span></a>
+      </div></article>
+      <article class="pstep" data-shape="logo"><div class="box">
+        <span class="num">06 · Kalsa Dermaga</span>
+        <h3>One group. <em>One team.</em></h3>
+        <p>Every app above runs our own businesses first, from the campsite in Janda Baik to the spa in Shah Alam, before we offer it to you.</p>
+        <a href="#contact">Talk to us <span aria-hidden="true">&rarr;</span></a>
+      </div></article>
+    </div>
+  </section>
+  <section id="platforms" class="sec apps">
+    <div class="wrapx">
+      <div class="apps-grid">
+        <div>
+          <div class="eyebrow reveal">What we sell</div>
+          <h2 class="reveal" style="--d:80ms;margin:0 0 16px;">Software for <span class="serif-i">your</span> business</h2>
+          <p class="lede reveal" style="--d:160ms;margin:0;">
+            We built these platforms to run our own businesses, and now offer them to businesses
+            in Malaysia and abroad. Each one opens in a web browser, on the phone, tablet or laptop
+            you already have. Pick one to see it running.
+          </p>
+          <div class="chips reveal" style="--d:220ms;" role="tablist" aria-label="Our apps">
+            <button type="button" role="tab" data-app="pos">Kalsa POS</button>
+            <button type="button" role="tab" data-app="orderje">ORDERje</button>
+            <button type="button" role="tab" data-app="pay">Kalsa Pay</button>
+            <button type="button" role="tab" data-app="bookje">BookJe</button>
+            <button type="button" role="tab" data-app="kdserve">KDserve</button>
+            <button type="button" role="tab" data-app="gameon">GameOn</button>
+          </div>
+          <div class="appcopy" role="tabpanel" aria-live="polite">
+            <h3>Kalsa POS</h3>
+            <p>A point of sale for outlets, cafes and small kitchens.</p>
+            <ul><li>Kitchen queue and a customer phone buzzer</li><li>Stock, recipes and profit per dish</li><li>E-receipts with LHDN e-invoice requests</li></ul>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <a class="btn btn-primary applink" href="kalsa-pos.html" data-ins="home:app-see">See Kalsa POS <span aria-hidden="true">&rarr;</span></a>
+              <a class="btn btn-secondary" href="platforms.html" data-ins="home:all-platforms">All our platforms</a>
+            </div>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="ring" aria-hidden="true"></div>
+          <div class="blob" aria-hidden="true"></div>
+          <div class="phone"><video muted loop playsinline preload="none" poster="assets/video/kalsa-pos-poster.jpg" aria-label="The app running on a phone"></video></div>
+          <div class="floatbadge b1" aria-hidden="true"></div>
+          <div class="floatbadge b2" aria-hidden="true"></div>
+          <div class="floatbadge b3" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="appmini" data-stagger="70">
+        <a class="reveal" href="kalsa-pos.html" style="--vc:var(--v-pos)"><i></i>Kalsa POS</a>
+        <a class="reveal" href="orderje.html" style="--vc:var(--v-ord)"><i></i>ORDERje</a>
+        <a class="reveal" href="kalsa-pay.html" style="--vc:var(--v-pay)"><i></i>Kalsa Pay</a>
+        <a class="reveal" href="kalsa-pay-companies.html" style="--vc:var(--v-shp)"><i></i>Kalsa Pay for Companies</a>
+        <a class="reveal" href="platforms.html#bookje" style="--vc:var(--v-bkj)"><i></i>BookJe</a>
+        <a class="reveal" href="platforms.html#kdserve" style="--vc:var(--v-kds)"><i></i>KDserve</a>
+        <a class="reveal" href="gameon.html" style="--vc:var(--v-gam)"><i></i>Pre-Match GameOn</a>
+      </div>
+    </div>
+  </section>
   <section id="ventures" class="sec">
     <div class="wrapx">
       <div style="max-width:660px;margin:0 0 clamp(34px,4vw,52px);">
@@ -212,120 +384,28 @@
       <!-- KD:VENTURES:END -->
     </div>
   </section>
-
-  <section id="platforms" class="sec" style="border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent);">
+  <section class="promo" aria-label="Featured from our brands">
     <div class="wrapx">
-      <div style="max-width:660px;margin:0 0 clamp(34px,4vw,52px);">
-        <div class="eyebrow reveal">What we sell</div>
-        <h2 class="reveal" style="--d:80ms;margin:0 0 16px;">Software for <span class="ink">your</span> business</h2>
-        <p class="lede reveal" style="--d:160ms;margin:0;">
-          We built these platforms to run our own businesses, and now offer them to businesses
-          in Malaysia and abroad. Each one opens in a web browser, on the phone, tablet or
-          laptop you already have.
-        </p>
+      <div class="promo-card reveal-s">
+        <img class="promo-art" src="assets/scene-campsite.svg" alt="" loading="lazy">
+        <svg class="promo-leaf l1" viewBox="0 0 80 120" aria-hidden="true"><path d="M40 118C10 86 4 46 40 2c36 44 30 84 0 116z" fill="#3e8e5a"/><path d="M40 118V20" stroke="#bfe3c6" stroke-width="2"/></svg>
+        <svg class="promo-leaf l2" viewBox="0 0 80 120" aria-hidden="true"><path d="M40 118C10 86 4 46 40 2c36 44 30 84 0 116z" fill="#f59f00" opacity=".8"/><path d="M40 118V20" stroke="#ffe3a8" stroke-width="2"/></svg>
+        <div class="promo-body">
+          <span class="hand">weekend plans?</span>
+          <h2>Heningan Campsite, Janda Baik</h2>
+          <p>A riverside camp in Janda Baik, Pahang, with ready-pitched family tents. Pick your dates and pay the deposit online on BookJe.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="btn btn-primary" href="https://apps.kalsadermaga.com/b/heningan-campsite" target="_blank" rel="noopener" data-ins="home:promo-camp">Book your pitch <span aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-outline-light" href="heningan-group.html" data-ins="home:promo-camp-more">About Heningan</a>
+          </div>
+        </div>
       </div>
-
-      <div class="vgrid" data-stagger="90">
-
-        <a class="vcard reveal" href="kalsa-pos.html" data-ins="home:card-kalsa-pos" style="--vc:var(--v-pos)">
-          <div class="vicon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="11" rx="2"/><path d="M7.5 6h9M7.5 9.5h4.5"/><path d="M3 17h18l-1.4 4.2a1 1 0 0 1-.95.68H5.35a1 1 0 0 1-.95-.68z"/><path d="M12 13.5V17"/></svg></div>
-          <span class="vtag">Point of sale</span>
-          <h3>Kalsa POS</h3>
-          <p>A point of sale for stalls, cafes and small kitchens, with a kitchen queue, stock, recipes, cash drawer and e-receipts.</p>
-          <span class="vgo">A till for your counter <span aria-hidden="true">&rarr;</span></span>
-        </a>
-
-        <a class="vcard reveal" href="orderje.html" data-ins="home:card-orderje" style="--vc:var(--v-ord)">
-          <div class="vicon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20.5 14v3M14 20.5h7"/></svg></div>
-          <span class="vtag">Ordering</span>
-          <h3>ORDERje</h3>
-          <p>QR ordering for food courts. Customers order from any stall, pay once, and their phone buzzes when the food is ready.</p>
-          <span class="vgo">Ordering for a food court <span aria-hidden="true">&rarr;</span></span>
-        </a>
-
-        <a class="vcard reveal" href="gameon.html" data-ins="home:card-gameon" style="--vc:var(--v-gam)">
-          <div class="vicon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M12 5v14"/><circle cx="12" cy="12" r="2.6"/><path d="M2.5 9.5h2.6v5H2.5M21.5 9.5h-2.6v5h2.6"/></svg></div>
-          <span class="vtag">Clubs &amp; teams</span>
-          <h3>Pre-Match GameOn</h3>
-          <p>One link for your team’s matches. Players sign up, pick a position and pay, with a waiting list and man of the match voting.</p>
-          <span class="vgo">Run your team <span aria-hidden="true">&rarr;</span></span>
-        </a>
-
-        <a class="vcard reveal" href="platforms.html#bookje" data-ins="home:card-bookje" style="--vc:var(--v-bkj)">
-          <div class="vicon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18"/><path d="M7.5 13h3v3h-3z"/></svg></div>
-          <span class="vtag">Bookings</span>
-          <h3>BookJe</h3>
-          <p>Online booking for futsal courts, halls, chalets and boat trips, with deposits and a calendar that never double books.</p>
-          <span class="vgo">Bookings for venues <span aria-hidden="true">&rarr;</span></span>
-        </a>
-
-        <a class="vcard reveal" href="platforms.html#kdserve" data-ins="home:card-kdserve" style="--vc:var(--v-kds)">
-          <div class="vicon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7.5" r="3.5"/><path d="M2.5 20.5v-1.6A4.9 4.9 0 0 1 7.4 14h3.2a4.9 4.9 0 0 1 4.9 4.9v1.6"/><path d="M17.5 4.5v5M21 7h-7"/></svg></div>
-          <span class="vtag">Appointments</span>
-          <h3>KDserve</h3>
-          <p>Appointments and sales for spas, barbershops and salons, with staff calendars and commission worked out for you.</p>
-          <span class="vgo">Appointments for services <span aria-hidden="true">&rarr;</span></span>
-        </a>
-
-        <a class="vcard reveal" href="kalsa-pay-companies.html" data-ins="home:card-kalsa-pay-companies" style="--vc:var(--v-shp)">
-          <div class="vicon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6 4V9l6 4V5h6v16z"/><path d="M7 17h2M12 17h2M17 17h2"/></svg></div>
-          <span class="vtag">Staff canteens</span>
-          <h3>Kalsa Pay for Companies</h3>
-          <p>Staff meal cards for factory and office canteens, with a meal allowance, salary deduction and a payroll list in Excel.</p>
-          <span class="vgo">For HR teams <span aria-hidden="true">&rarr;</span></span>
-        </a>
-      </div>
-
-      <div class="reveal" style="--d:280ms;margin-top:clamp(28px,3.4vw,42px);display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
-        <a href="platforms.html" class="btn btn-secondary" data-ins="home:all-platforms">All our platforms</a>
-        <span style="font-size:14px;color:color-mix(in srgb,var(--ink) 60%,transparent);">Kalsa Pay for schools is listed with our brands above.</span>
+      <div class="promo-mini">
+        <a class="reveal" href="el-medina-spa.html" data-ins="home:promo-spa"><img src="assets/el-medina-reception.webp" alt="" width="84" height="84" loading="lazy"><div><small>SHAH ALAM</small><b>El Medina Spa &amp; Recovery</b><span>Bekam, Malay massage and sports recovery in Seksyen 7. Open daily 10am to 9pm.</span></div></a>
+        <a class="reveal" style="--d:100ms;" href="little-marine-scientists.html" data-ins="home:promo-lms"><img src="assets/lms-150826-03.webp" alt="" width="84" height="84" loading="lazy"><div><small>FOR KIDS</small><b>Little Marine Scientists</b><span>Hands-on shoreline sessions that bring children closer to the sea.</span></div></a>
       </div>
     </div>
   </section>
-
-  <section id="about" class="sec softsec airy">
-    <div class="wrapx" style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center;">
-      <div class="reveal-l">
-        <div class="eyebrow">Who we are</div>
-        <h2 style="margin:0 0 20px;">A Malaysian group from <span class="ink">Kuantan</span></h2>
-        <p class="lede" style="margin:0 0 16px;">
-          Kalsa Dermaga Sdn Bhd is based in Kuantan, Pahang, with a branch in Shah Alam,
-          Selangor. We start and run our own businesses, and we build the technology
-          behind them.
-        </p>
-        <p class="lede" style="margin:0 0 28px;">
-          Each business started with a problem our own team faced, such as a canteen queue full
-          of loose coins, a parcel that needed to get home, or staff who needed somewhere to
-          recover after work. We build a small first version, use it ourselves and improve it
-          before we offer it to anyone else.
-        </p>
-        <div style="display:grid;gap:14px;">
-          <div style="display:flex;gap:12px;align-items:flex-start;">
-            <span style="color:var(--color-accent);font-weight:800;flex:none;">01</span>
-            <span><strong>We run our own businesses.</strong> Our own people work the counters, the sessions and the kitchens.</span>
-          </div>
-          <div style="display:flex;gap:12px;align-items:flex-start;">
-            <span style="color:var(--color-accent);font-weight:800;flex:none;">02</span>
-            <span><strong>We build our own software.</strong> Payments, ordering, bookings and HR tools, all made in house.</span>
-          </div>
-          <div style="display:flex;gap:12px;align-items:flex-start;">
-            <span style="color:var(--color-accent);font-weight:800;flex:none;">03</span>
-            <span><strong>We start local.</strong> Our businesses begin in Pahang and Selangor, and our platforms are open to customers anywhere.</span>
-          </div>
-        </div>
-      </div>
-      <div class="reveal-r" style="--d:120ms;">
-        <div style="border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);">
-          <img height="1350" width="1800" src="assets/lms-group-2026.jpg" alt="The shoreline at Pantai Tembeling during a Little Marine Scientists session, one of the community programmes run by the Kalsa Dermaga group" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;">
-        </div>
-        <div class="statrow on-light" style="margin-top:26px;">
-          <div class="stat"><div class="n">Kuantan</div><div class="l">Head office, Pahang</div></div>
-          <div class="stat"><div class="n">Shah Alam</div><div class="l">Branch, Selangor</div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="impact" class="sec">
     <div class="wrapx">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,3.5vw,44px);">
@@ -384,7 +464,6 @@
       </div>
     </div>
   </section>
-
   <section id="updates" class="sec softsec airy">
     <div class="wrapx">
       <div style="max-width:600px;margin:0 0 clamp(28px,3.5vw,44px);">
@@ -396,7 +475,6 @@
       <!-- KD:NEWS:END -->
     </div>
   </section>
-
   <section id="book" class="sec" style="padding-top:clamp(36px,5vw,64px);padding-bottom:0;">
     <div class="wrapx">
       <span class="eyebrow" style="display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;opacity:.7;margin-bottom:10px;">Book or order online</span>
@@ -409,7 +487,14 @@
       </div>
     </div>
   </section>
-
+  <div class="trust">
+    <div class="wrapx trust-row">
+      <div class="reveal"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12z"/></svg></i><p style="margin:0"><b><span data-count="7">7</span></b><span>Brands &amp; ventures</span></p></div>
+      <div class="reveal" style="--d:80ms;"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></svg></i><p style="margin:0"><b><span data-count="7">7</span> apps</b><span>Built in-house</span></p></div>
+      <div class="reveal" style="--d:160ms;"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><p style="margin:0"><b><span data-count="2">2</span> offices</b><span>Kuantan &amp; Shah Alam</span></p></div>
+      <div class="reveal" style="--d:240ms;"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></i><p style="margin:0"><b>Mon–Sat</b><span>Support, 8am to 6pm</span></p></div>
+    </div>
+  </div>
   <section id="contact" class="sec">
     <div class="wrapx" style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:clamp(32px,5vw,64px);align-items:start;">
       <div class="reveal-l">
@@ -489,7 +574,7 @@
       </div>
     </div>
   </section>
-
+  <svg class="footwave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a2540" d="M0 60C240 10 420 0 720 40s520 50 720 10v40H0z"/></svg>
   <footer class="kdf">
     <div class="wrapx">
       <div class="kdf-top">
@@ -518,6 +603,7 @@
 </div>
 
 <script src="assets/site.js" defer></script>
+<script src="assets/home-v2.js" defer></script>
 <script src="assets/herolayers.js" defer></script>
 
 <script src="https://api.kalsadermaga.com/api/insight.js" data-property="website" defer></script>

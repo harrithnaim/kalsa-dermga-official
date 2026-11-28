@@ -31,133 +31,151 @@
   }
   $$("video[data-auto]").forEach(lazyVideo);
 
-  /* ---------------- "We got you" swing ---------------- */
-  var LINES = [
-    { q: "Need a till for your outlet?", a: "Kalsa POS.", href: "kalsa-pos.html", go: "See Kalsa POS" },
-    { q: "Need QR ordering for a food court?", a: "ORDERje.", href: "orderje.html", go: "See ORDERje" },
-    { q: "Need a cashless school canteen?", a: "Kalsa Pay.", href: "kalsa-pay.html", go: "See Kalsa Pay" },
-    { q: "Need staff meal cards?", a: "Kalsa Pay for Companies.", href: "kalsa-pay-companies.html", go: "For HR teams" },
-    { q: "Need online bookings for your venue?", a: "BookJe.", href: "platforms.html#bookje", go: "See BookJe" },
-    { q: "Need appointments for your spa or salon?", a: "KDserve.", href: "platforms.html#kdserve", go: "See KDserve" },
-    { q: "Need to run your futsal team?", a: "GameOn.", href: "gameon.html", go: "See GameOn" },
-    { q: "Need a port call at Kuantan?", a: "Portcalls.", href: "shipping.html", go: "Shipping & landbridge" },
-    { q: "Whatever you run,", a: "we got you.", href: "#contact", go: "Talk to us" }
+  /* ---------------- "We got you" pendulum ----------------
+     A real pendulum: the angle follows a sine over time. Each sweep across the
+     card reveals the next product (words + background colour) on the side the
+     tile has already passed, so the tile itself "wipes" the new scene in. */
+  var STATES = [
+    { k: "Built in Kuantan · ready for the world", q: "Whatever you run,", a: "we got you.", href: "#contact", go: "Talk to us", bg: "linear-gradient(160deg,#ffffff,#dde8f3)", fg: "#0a2540", ac: "#1a5fb4" },
+    { k: "Point of sale", q: "Need a till for your outlet?", a: "Kalsa POS.", href: "kalsa-pos.html", go: "See Kalsa POS", bg: "linear-gradient(160deg,#d6336c,#9c1650)", fg: "#ffffff", ac: "#ffd6e5" },
+    { k: "QR ordering", q: "Need QR ordering for a food court?", a: "ORDERje.", href: "orderje.html", go: "See ORDERje", bg: "linear-gradient(160deg,#12b886,#087f5b)", fg: "#ffffff", ac: "#d3f9e8" },
+    { k: "Cashless schools", q: "Need a cashless school canteen?", a: "Kalsa Pay.", href: "kalsa-pay.html", go: "See Kalsa Pay", bg: "linear-gradient(160deg,#15aabf,#0b7285)", fg: "#ffffff", ac: "#c5f6fa" },
+    { k: "Staff canteens", q: "Need staff meal cards?", a: "Kalsa Pay for Companies.", href: "kalsa-pay-companies.html", go: "For HR teams", bg: "linear-gradient(160deg,#1c3d63,#0a2540)", fg: "#ffffff", ac: "#7fe3dd" },
+    { k: "Venue bookings", q: "Need online bookings for your venue?", a: "BookJe.", href: "platforms.html#bookje", go: "See BookJe", bg: "linear-gradient(160deg,#fd7e14,#d9480f)", fg: "#ffffff", ac: "#fff3bf" },
+    { k: "Appointments", q: "Need appointments for your spa or salon?", a: "KDserve.", href: "platforms.html#kdserve", go: "See KDserve", bg: "linear-gradient(160deg,#7950f2,#5f3dc4)", fg: "#ffffff", ac: "#e5dbff" },
+    { k: "Sports teams", q: "Need to run your team's matches?", a: "GameOn.", href: "gameon.html", go: "See GameOn", bg: "linear-gradient(160deg,#4c6ef5,#364fc7)", fg: "#ffffff", ac: "#dbe4ff" },
+    { k: "Shipping", q: "Need a port call at Kuantan?", a: "Portcalls.", href: "shipping.html", go: "Shipping & landbridge", bg: "linear-gradient(160deg,#f3f0ea,#d9e2ea)", fg: "#0a2540", ac: "#0a7880" }
   ];
-  var sw = $(".swing-card");
-  if (sw) {
-    var line = $(".swing-line", sw), q = $(".q", sw), a = $(".a", sw), go = $(".swing-link", sw), dotsBox = $(".swing-dots", sw);
-    var idx = LINES.length - 1, dir = 1, timer = null, visible = false;
-    var dots = LINES.map(function (l, k) {
-      var d = document.createElement("button");
-      d.type = "button"; d.setAttribute("aria-label", l.a.replace(/\.$/, ""));
-      d.addEventListener("click", function () { show(k, 1); restart(); });
+  (function () { /* own scope: the particle code below also uses W, H */
+  var card = $(".swing-card");
+  if (card) {
+    var swCur = $(".sw-cur", card), swNxt = $(".sw-nxt", card), arm = $(".sw-arm", card), tile = $(".swing-tile", card);
+    var link = $(".swing-link", card), dotsBox = $(".swing-dots", card);
+    var swAt = 0, swOn = false, W = 0, H = 0, L = 0, PX = 0, PY = 0, A = .6;
+    var PASS = 3400; /* ms per sweep, one product per sweep */
+    function paint(layer, s) {
+      layer.style.setProperty("--bg", s.bg); layer.style.setProperty("--fg", s.fg); layer.style.setProperty("--ac", s.ac);
+      $(".swing-kicker", layer).textContent = s.k; $(".q", layer).textContent = s.q; $(".a", layer).textContent = s.a;
+    }
+    var dots = STATES.map(function (s, k) {
+      var d = document.createElement("button"); d.type = "button"; d.setAttribute("aria-label", s.a.replace(/\.$/, ""));
+      d.addEventListener("click", function () { settle(k); });
       dotsBox.appendChild(d); return d;
     });
-    function show(k, d) {
-      idx = k; var l = LINES[k];
-      line.classList.remove("wipe-l", "wipe-r"); void line.offsetWidth;
-      q.textContent = l.q; a.textContent = l.a; go.href = l.href; go.firstChild.nodeValue = l.go + " ";
-      if (!RM) line.classList.add(d > 0 ? "wipe-r" : "wipe-l");
-      dots.forEach(function (x, j) { x.setAttribute("aria-current", j === k ? "true" : "false"); });
+    function settle(k) {
+      swAt = k; var s = STATES[k];
+      paint(swCur, s); paint(swNxt, STATES[(k + 1) % STATES.length]);
+      card.style.setProperty("--fg", s.fg);
+      link.href = s.href; link.firstChild.nodeValue = s.go + " ";
+      dots.forEach(function (d, j) { d.setAttribute("aria-current", j === k ? "true" : "false"); });
     }
-    /* The arm swings 3.2s each way; swap the words as the tile crosses the middle. */
-    var HALF = 3200;
-    function tick() { if (visible) { dir = -dir; show((idx + 1) % LINES.length, dir); } }
-    function restart() {
-      clearInterval(timer);
-      var arm = $(".swing-arm", sw);
-      if (arm && !RM) { arm.style.animation = "none"; void arm.offsetWidth; arm.style.animation = ""; dir = 1; }
-      timer = setInterval(tick, RM ? 4000 : HALF);
+    function measure() {
+      W = card.clientWidth; H = card.clientHeight;
+      var rest = H * .56;                      /* tile passes through the headline */
+      L = Math.max(H * 1.5, W * 1.45);          /* long rope from far above: a flat, even sweep */
+      PX = W / 2; PY = rest - L;
+      A = Math.asin(Math.min(.98, (W / 2 + 80) / L)); /* swing just past both edges */
+      arm.style.left = PX + "px"; arm.style.top = PY + "px"; arm.style.setProperty("--len", L + "px");
     }
-    show(idx, 1);
-    inView(sw, function (on) { visible = on; }, { threshold: 0.3 });
-    if (!RM) setTimeout(function () { tick(); restart(); }, HALF / 2); else restart();
+    settle(0); measure();
+    window.addEventListener("resize", measure);
+    if (RM) {
+      card.classList.add("rm"); arm.style.transform = "rotate(0rad)";
+      setInterval(function () { if (swOn) settle((swAt + 1) % STATES.length); }, 4500);
+    } else {
+      var t0 = null, lastPass = 0, clock = 0, prev = null;
+      function step(ts) {
+        if (!swOn) { prev = null; return; }
+        if (prev !== null) clock += Math.min(64, ts - prev); prev = ts;
+        var phi = -Math.PI / 2 + clock / PASS * Math.PI;        /* starts swAt the left extreme */
+        var pass = Math.floor(clock / PASS);
+        if (pass !== lastPass) { lastPass = pass; settle((swAt + 1) % STATES.length); swNxt.style.clipPath = ""; }
+        var th = A * Math.sin(phi), dir = Math.cos(phi) >= 0 ? 1 : -1;
+        var x = PX + L * Math.sin(th);
+        arm.style.transform = "rotate(" + (-th).toFixed(4) + "rad)";
+        tile.style.setProperty("--tw", (th * 9 * Math.cos(phi)).toFixed(2) + "deg");
+        /* reveal the next scene on the side the tile has already swept */
+        var cx = Math.max(0, Math.min(W, x));
+        swNxt.style.clipPath = (pass % 2 === 0) ? "inset(0 " + (W - cx).toFixed(1) + "px 0 0)" : "inset(0 0 0 " + cx.toFixed(1) + "px)";
+        requestAnimationFrame(step);
+      }
+      inView(card, function (on) { var was = swOn; swOn = on; if (on && !was) requestAnimationFrame(step); }, { threshold: .25 });
+    }
   }
+  })();
 
   /* ---------------- Particle story ---------------- */
   var pc = $("#pcanvas");
   if (pc && pc.getContext) {
     var ctx = pc.getContext("2d"), W = 0, H = 0, DPR = Math.min(2, window.devicePixelRatio || 1);
-    var mobile = window.innerWidth < 900, N = mobile ? 1200 : 2400, S = 300;
+    var mobile = window.innerWidth < 900, N = mobile ? 1700 : 2800, S = 300;
     var off = document.createElement("canvas"); off.width = off.height = S;
     var o = off.getContext("2d", { willReadFrequently: true });
     function rr(x, y, w, h, r) { o.beginPath(); o.moveTo(x + r, y); o.arcTo(x + w, y, x + w, y + h, r); o.arcTo(x + w, y + h, x, y + h, r); o.arcTo(x, y + h, x, y, r); o.arcTo(x, y, x + w, y, r); o.closePath(); }
     var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    /* Shapes are drawn as bold line icons; every particle sits on the lines,
+       so the outline reads clearly even on a small phone screen. */
+    function line(w) { o.lineWidth = w; o.lineCap = "round"; o.lineJoin = "round"; o.strokeStyle = "#fff"; }
     var DRAW = {
       ship: function () {
-        o.beginPath(); o.moveTo(14, 182); o.lineTo(286, 182); o.lineTo(256, 232); o.lineTo(44, 232); o.closePath(); o.fill();
-        for (var r = 0; r < 3; r++) for (var c = 0; c < 5; c++) o.fillRect(52 + c * 34, 122 + r * 20, 30, 16);
-        o.fillRect(226, 96, 40, 86); o.fillRect(238, 72, 14, 24);
-        o.lineWidth = 4; o.strokeStyle = "#fff";
-        for (var w = 0; w < 3; w++) { o.beginPath(); for (var x = 20; x <= 280; x += 4) o.lineTo(x, 252 + w * 14 + Math.sin(x / 14 + w) * 4); o.stroke(); }
+        line(12);
+        o.beginPath(); o.moveTo(18, 168); o.lineTo(282, 168); o.lineTo(252, 222); o.lineTo(52, 222); o.closePath(); o.stroke();      /* hull */
+        line(9);
+        for (var c = 0; c < 4; c++) { o.strokeRect(46 + c * 40, 128, 34, 34); }                                                   /* containers */
+        for (var c2 = 0; c2 < 3; c2++) { o.strokeRect(66 + c2 * 40, 90, 34, 34); }
+        o.strokeRect(222, 92, 38, 70); o.beginPath(); o.moveTo(232, 92); o.lineTo(232, 66); o.lineTo(250, 66); o.lineTo(250, 92); o.stroke(); /* bridge + funnel */
+        line(7);
+        for (var w = 0; w < 2; w++) { o.beginPath(); for (var x = 24; x <= 276; x += 3) o.lineTo(x, 246 + w * 20 + Math.sin(x / 13 + w * 2) * 5); o.stroke(); } /* sea */
       },
       card: function () {
-        rr(30, 74, 240, 152, 18); o.fill();
-        o.globalCompositeOperation = "destination-out";
-        rr(58, 112, 46, 36, 6); o.fill();
-        o.lineWidth = 9; o.lineCap = "round";
-        for (var k = 0; k < 3; k++) { o.beginPath(); o.arc(196, 150, 18 + k * 18, -0.75, 0.75); o.stroke(); }
-        o.fillRect(58, 184, 120, 10);
-        o.globalCompositeOperation = "source-over";
-        rr(64, 118, 34, 24, 4); o.fill();
+        line(12); rr(22, 70, 256, 162, 22); o.stroke();
+        line(8); rr(52, 108, 54, 42, 8); o.stroke(); o.beginPath(); o.moveTo(52, 129); o.lineTo(106, 129); o.moveTo(79, 108); o.lineTo(79, 150); o.stroke(); /* chip */
+        line(10); for (var k = 0; k < 3; k++) { o.beginPath(); o.arc(196, 140, 16 + k * 20, -0.85, 0.85); o.stroke(); }            /* contactless */
+        line(9); o.beginPath(); o.moveTo(52, 196); o.lineTo(150, 196); o.moveTo(172, 196); o.lineTo(210, 196); o.stroke();
       },
       phone: function () {
-        rr(88, 14, 124, 272, 24); o.fill();
-        o.globalCompositeOperation = "destination-out"; rr(98, 40, 104, 220, 10); o.fill();
-        o.globalCompositeOperation = "source-over";
-        var m = 10, x0 = 106, y0 = 104, cs = 88 / m; seed = 11;
-        for (var yy = 0; yy < m; yy++) for (var xx = 0; xx < m; xx++) if (rnd() > 0.5) o.fillRect(x0 + xx * cs, y0 + yy * cs, cs - 1, cs - 1);
-        [[x0, y0], [x0 + 88 - 26, y0], [x0, y0 + 88 - 26]].forEach(function (p) {
-          o.clearRect(p[0] - 2, p[1] - 2, 30, 30); o.fillRect(p[0], p[1], 26, 26); o.clearRect(p[0] + 5, p[1] + 5, 16, 16); o.fillRect(p[0] + 9, p[1] + 9, 8, 8);
-        });
-        o.fillRect(120, 218, 60, 14);
+        line(12); rr(84, 10, 132, 280, 28); o.stroke();
+        line(8); o.beginPath(); o.moveTo(130, 32); o.lineTo(170, 32); o.stroke(); o.beginPath(); o.arc(150, 264, 7, 0, 7); o.stroke();
+        var x0 = 106, y0 = 70, q = 88; line(7);
+        [[x0, y0], [x0 + q - 30, y0], [x0, y0 + q - 30]].forEach(function (p) { o.strokeRect(p[0], p[1], 30, 30); o.fillRect(p[0] + 10, p[1] + 10, 10, 10); });
+        seed = 5; for (var yy = 0; yy < 4; yy++) for (var xx = 0; xx < 4; xx++) if (rnd() > .45) o.fillRect(x0 + 44 + xx * 11, y0 + 44 + yy * 11, 8, 8);
+        line(9); o.beginPath(); o.moveTo(108, 196); o.lineTo(192, 196); o.moveTo(108, 222); o.lineTo(166, 222); o.stroke();      /* order lines */
       },
       calendar: function () {
-        rr(36, 58, 228, 196, 20); o.fill();
-        o.globalCompositeOperation = "destination-out";
-        for (var r = 0; r < 4; r++) for (var c = 0; c < 6; c++) rr(52 + c * 34, 118 + r * 32, 28, 26, 5), o.fill();
-        o.globalCompositeOperation = "source-over";
-        rr(86, 36, 16, 42, 6); o.fill(); rr(198, 36, 16, 42, 6); o.fill();
-        o.lineWidth = 7; o.lineCap = "round"; o.lineJoin = "round"; o.strokeStyle = "#fff";
-        o.beginPath(); o.moveTo(124, 192); o.lineTo(134, 204); o.lineTo(150, 182); o.stroke();
+        line(12); rr(30, 52, 240, 214, 24); o.stroke();
+        o.beginPath(); o.moveTo(30, 104); o.lineTo(270, 104); o.stroke();
+        line(12); o.beginPath(); o.moveTo(92, 30); o.lineTo(92, 74); o.moveTo(208, 30); o.lineTo(208, 74); o.stroke();
+        for (var r = 0; r < 3; r++) for (var c = 0; c < 5; c++) if (!(r === 1 && c === 2)) o.fillRect(62 + c * 40, 130 + r * 40, 14, 14);
+        line(13); o.beginPath(); o.moveTo(128, 178); o.lineTo(146, 196); o.lineTo(180, 156); o.stroke();                         /* tick */
       },
       ball: function () {
-        o.beginPath(); o.arc(150, 150, 118, 0, Math.PI * 2); o.fill();
-        o.globalCompositeOperation = "destination-out";
-        function pent(cx, cy, r, rot) { o.beginPath(); for (var k = 0; k < 5; k++) { var t = rot + k * 2 * Math.PI / 5; o[k ? "lineTo" : "moveTo"](cx + r * Math.cos(t), cy + r * Math.sin(t)); } o.closePath(); o.fill(); }
-        pent(150, 150, 34, -Math.PI / 2);
-        o.lineWidth = 6;
+        line(12); o.beginPath(); o.arc(150, 150, 120, 0, 7); o.stroke();
+        function pent(cx, cy, r, rot, fill) { o.beginPath(); for (var k = 0; k < 5; k++) { var t = rot + k * 2 * Math.PI / 5; o[k ? "lineTo" : "moveTo"](cx + r * Math.cos(t), cy + r * Math.sin(t)); } o.closePath(); fill ? o.fill() : o.stroke(); }
+        pent(150, 150, 38, -Math.PI / 2, true);
+        line(8);
         for (var k = 0; k < 5; k++) {
           var t = -Math.PI / 2 + k * 2 * Math.PI / 5;
-          o.beginPath(); o.moveTo(150 + 34 * Math.cos(t), 150 + 34 * Math.sin(t)); o.lineTo(150 + 84 * Math.cos(t), 150 + 84 * Math.sin(t)); o.stroke();
-          pent(150 + 104 * Math.cos(t), 150 + 104 * Math.sin(t), 26, t + Math.PI);
+          o.beginPath(); o.moveTo(150 + 38 * Math.cos(t), 150 + 38 * Math.sin(t)); o.lineTo(150 + 92 * Math.cos(t), 150 + 92 * Math.sin(t)); o.stroke();
+          o.save(); o.beginPath(); o.arc(150, 150, 120, 0, 7); o.clip(); pent(150 + 118 * Math.cos(t), 150 + 118 * Math.sin(t), 30, t, true); o.restore();
         }
-        o.globalCompositeOperation = "source-over";
       },
-      logo: function () { if (logoImg.complete && logoImg.naturalWidth) { var w = 280, h = w * logoImg.naturalHeight / logoImg.naturalWidth; o.drawImage(logoImg, 10, 150 - h / 2, w, h); } else DRAW.ball(); }
+      logo: function () { if (logoImg.complete && logoImg.naturalWidth) { var w = 290, h = w * logoImg.naturalHeight / logoImg.naturalWidth; o.drawImage(logoImg, 5, 150 - h / 2, w, h); } else DRAW.ball(); }
     };
     var logoImg = new Image(); logoImg.src = "assets/kd-logo.svg";
     var cache = {};
     function shape(name) {
       if (cache[name]) return cache[name];
       o.clearRect(0, 0, S, S); o.fillStyle = "#fff"; o.globalCompositeOperation = "source-over"; DRAW[name]();
-      var d = o.getImageData(0, 0, S, S).data, fill = [], edge = [];
-      function on(x, y) { return x >= 0 && y >= 0 && x < S && y < S && d[(y * S + x) * 4 + 3] > 120; }
-      for (var y = 0; y < S; y++) for (var x = 0; x < S; x++) if (on(x, y)) {
-        var pt = [(x - S / 2) / (S / 2), (y - S / 2) / (S / 2)];
-        if (!on(x - 2, y) || !on(x + 2, y) || !on(x, y - 2) || !on(x, y + 2)) edge.push(pt); else if ((x & 3) === 0 && (y & 3) === 0) fill.push(pt);
-      }
-      function shuf(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-      shuf(edge); shuf(fill);
-      /* Most particles trace the outline so the shape reads clearly; the rest fill it in lightly. */
-      var ne = Math.round(N * .72), out = [];
-      for (var k = 0; k < N; k++) out.push(k < ne ? (edge[k % edge.length] || [0, 0]) : (fill[k % (fill.length || 1)] || edge[k % edge.length] || [0, 0]));
+      var d = o.getImageData(0, 0, S, S).data, pts = [];
+      for (var y = 0; y < S; y++) for (var x = 0; x < S; x++) if (d[(y * S + x) * 4 + 3] > 110) pts.push([(x - S / 2) / (S / 2), (y - S / 2) / (S / 2)]);
+      for (var i = pts.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = pts[i]; pts[i] = pts[j]; pts[j] = t; }
+      var out = []; for (var k = 0; k < N; k++) out.push(pts[k % pts.length] || [0, 0]);
       if (name !== "logo" || logoImg.complete) cache[name] = out;
       return out;
     }
-    var COLORS = ["#7fe3dd", "#3dd6d0", "#f5b83d", "#ffd88a", "#4c8dff", "#a5c8ff", "#ffffff"];
+    var COLORS = ["#7fe3dd", "#7fe3dd", "#3dd6d0", "#ffffff", "#ffffff", "#ffd88a", "#a5c8ff"];
     var P = [];
-    for (var n = 0; n < N; n++) P.push({ x: (Math.random() - .5) * 3, y: (Math.random() - .5) * 3, z: (Math.random() - .5) * .5, tx: 0, ty: 0, tz: (Math.random() - .5) * .32, c: COLORS[(Math.random() * COLORS.length) | 0], s: .6 + Math.random() * 1.2, ph: Math.random() * 6.28 });
+    for (var n = 0; n < N; n++) P.push({ x: (Math.random() - .5) * 3, y: (Math.random() - .5) * 3, z: (Math.random() - .5) * .5, tx: 0, ty: 0, tz: (Math.random() - .5) * .16, c: COLORS[(Math.random() * COLORS.length) | 0], s: .6 + Math.random() * 1.2, ph: Math.random() * 6.28 });
     var STARS = []; for (var s2 = 0; s2 < 160; s2++) STARS.push([Math.random(), Math.random(), Math.random() * 1.3 + .2, Math.random() * 6.28]);
     function setShape(name) {
       var pts = shape(name);
@@ -175,8 +193,8 @@
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       ctx.clearRect(0, 0, W, H);
       for (var i = 0; i < STARS.length; i++) { var st = STARS[i]; ctx.globalAlpha = .25 + .35 * Math.abs(Math.sin(t / 1400 + st[3])); ctx.fillStyle = "#cfe3ff"; ctx.fillRect(st[0] * W, st[1] * H, st[2], st[2]); }
-      var cx = mobile ? W * .5 : W * .66, cy = mobile ? H * .34 : H * .5, R = mobile ? Math.min(W * .4, H * .26) : Math.min(W * .26, H * .36);
-      var ang = (RM ? 0 : Math.sin(t / 2600) * .55) + mrot, ca = Math.cos(ang), sa = Math.sin(ang), F = 2.4;
+      var cx = mobile ? W * .5 : W * .67, cy = mobile ? H * .3 : H * .5, R = mobile ? Math.min(W * .42, H * .24) : Math.min(W * .25, H * .36);
+      var ang = (RM ? 0 : Math.sin(t / 2600) * .38) + mrot, ca = Math.cos(ang), sa = Math.sin(ang), F = 2.4;
       ctx.globalCompositeOperation = "lighter";
       for (var k = 0; k < N; k++) {
         var p = P[k];
@@ -186,9 +204,9 @@
         var sx = cx + X * R * sc, sy = cy + (p.y + jy) * R * sc;
         var dx = sx - mx, dy = sy - my, d2 = dx * dx + dy * dy;
         if (d2 < 6400) { var f = (1 - Math.sqrt(d2) / 80) * .04; p.x += dx / R * f; p.y += dy / R * f; }
-        ctx.globalAlpha = Math.min(1, .62 + .35 * sc);
+        ctx.globalAlpha = Math.min(1, .75 + .3 * sc);
         ctx.fillStyle = p.c;
-        var z = p.s * sc * (mobile ? 1 : 1.25);
+        var z = p.s * sc * (mobile ? 1.7 : 2);
         ctx.fillRect(sx, sy, z, z);
       }
       ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;

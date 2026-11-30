@@ -1,0 +1,92 @@
+/* =====================================================================
+   Kalsa Dermaga site design layer v2 (Nov 2026), loaded on every page
+   after site.css, kd-chrome.css and kd-pages.css.
+   - floating white menu bar that sits over each page's hero
+   - warm sand background, serif accent words, wave into the footer
+   - drifting colour shapes in every hero, gentle reveal on scroll
+   Everything here is styling; kd-v2.js only adds classes and shapes.
+   ===================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap");
+
+:root{
+  --color-bg:#f7f3ec;
+  --sand:#f7f3ec;
+  --teal-d:#0a7880;
+  --navh:84px;
+}
+
+/* ---------------- Floating menu bar ---------------- */
+.stickynav.kdh{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  box-shadow:none!important;padding-top:12px;pointer-events:none;transition:padding .3s}
+.stickynav.kdh::before{display:none!important}
+.stickynav.kdh .kdh-bar,.stickynav.kdh .kdh-mobile,.stickynav.kdh input{pointer-events:auto}
+html.kdv2-overlay .stickynav.kdh{margin-bottom:calc(-1 * var(--navh))}
+.stickynav.kdh.scrolled{padding-top:8px}
+
+.kdh-bar{background:rgba(255,255,255,.92);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);
+  border:1px solid rgba(10,37,64,.08);border-radius:22px;padding:7px 8px 7px 14px!important;color:#0a2540;
+  box-shadow:0 10px 30px rgba(4,12,24,.14);transition:box-shadow .3s,background .3s}
+.stickynav.kdh.scrolled .kdh-bar{background:rgba(255,255,255,.97);box-shadow:0 16px 44px rgba(4,12,24,.22)}
+.kdh-bar .kdh-logo{background:none;box-shadow:none;padding:0 4px;border-radius:10px}
+.kdh-bar .kdh-logo img{height:40px}
+.stickynav.kdh .kdh-menu>li>a,.stickynav.kdh .kdh-menu>li>button{color:#0a2540;opacity:1;font-size:14.5px;padding:10px 12px;border-radius:12px}
+.stickynav.kdh .kdh-menu>li>a:hover,.stickynav.kdh .kdh-menu>li>button:hover,.stickynav.kdh .kdh-dd.open>button{background:#eef4f7}
+.stickynav.kdh .kdh-menu>li>a[aria-current="page"]{background:#e3f3f4;color:#0a7880}
+.stickynav.kdh .kdh-hot{padding:9px 13px!important}
+.stickynav.kdh .kdh-cta .btn{border-radius:14px;padding:11px 18px;background:#0a2540;color:#fff!important;box-shadow:none}
+.stickynav.kdh .kdh-cta .btn:hover{background:#0e9aa3}
+.kdh-panel{top:calc(100% + 10px)!important;border:1px solid rgba(10,37,64,.06)}
+.stickynav.kdh .kdh-burger{border-color:rgba(10,37,64,.14);color:#0a2540;width:44px;height:44px}
+.stickynav.kdh .kdh-burger span{top:21px}
+
+@media (max-width:1060px){
+  :root{--navh:74px}
+  .kdh-bar .kdh-logo img{height:34px}
+  .stickynav.kdh:has(#navcheck:checked){background:transparent!important;box-shadow:none!important}
+  .stickynav.kdh>.wrapx{position:relative}
+  /* the open menu floats over the page as a card instead of pushing it down */
+  #navcheck:checked~.kdh-mobile{position:absolute;left:20px;right:20px;top:calc(100% + 8px);
+    background:#fff;color:#0a2540;border-radius:22px;padding:4px 18px 18px!important;
+    box-shadow:0 20px 50px rgba(4,12,24,.25);max-height:calc(100vh - 110px)}
+  .stickynav.kdh .kdh-mobile a{color:#0a2540}
+  .stickynav.kdh .kdh-mobile a.btn{color:#fff;background:#0a2540}
+  .stickynav.kdh .kdh-mobile details,.stickynav.kdh .kdh-mobile .kdh-mlink{border-top-color:rgba(10,37,64,.08)!important}
+  .stickynav.kdh .kdh-mobile details:first-of-type,.stickynav.kdh .kdh-mobile .kdh-mlink:first-child{border-top:0!important}
+}
+
+/* ---------------- Site-wide look ---------------- */
+.ink{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-style:italic;font-weight:500;letter-spacing:-.01em}
+.btn{transition:transform .25s cubic-bezier(.22,.9,.31,1),box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.card,.win,.newscard{border-radius:22px}
+
+/* drifting colour shapes behind the first section of each page */
+.kdv2-hero{position:relative;isolation:isolate}
+.kdv2-orbs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.kdv2-orbs i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.38;animation:kdv2drift 18s ease-in-out infinite}
+.kdv2-orbs i:nth-child(1){width:34vw;height:34vw;max-width:460px;max-height:460px;left:-8%;top:-12%;background:radial-gradient(circle,#4ac6c4,transparent 68%)}
+.kdv2-orbs i:nth-child(2){width:28vw;height:28vw;max-width:380px;max-height:380px;right:-6%;top:8%;background:radial-gradient(circle,#b39bfa,transparent 68%);animation-duration:22s;animation-delay:-6s}
+.kdv2-orbs i:nth-child(3){width:24vw;height:24vw;max-width:320px;max-height:320px;left:38%;bottom:-18%;background:radial-gradient(circle,#ffc56b,transparent 68%);animation-duration:26s;animation-delay:-12s;opacity:.28}
+@keyframes kdv2drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(4vw,3vw) scale(1.08)}66%{transform:translate(-3vw,2vw) scale(.94)}}
+
+/* wave out of the first section, rounded floating hero photos */
+.kdv2-wave{position:absolute;left:0;right:0;bottom:-1px;height:clamp(24px,3.6vw,52px);pointer-events:none;z-index:-1}
+.kdv2-wave svg{width:100%;height:100%;display:block}
+.kdv2-photo{border-radius:28px!important;box-shadow:0 26px 60px rgba(10,37,64,.18);animation:kdv2bob 7s ease-in-out infinite}
+@keyframes kdv2bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* gentle reveal for headings and cards that have no animation of their own */
+.kdv2-rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.22,.9,.31,1),transform .8s cubic-bezier(.22,.9,.31,1)}
+.kdv2-rv.kdv2-in{opacity:1;transform:none}
+
+/* wave into the footer */
+.kdf{position:relative}
+.kdf::before{content:"";position:absolute;left:0;right:0;top:-46px;height:47px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%230a2540' d='M0 34C240 4 420 0 720 22s520 30 720 4v34H0z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+body:has(.footwave) .kdf::before{display:none}
+
+@media (prefers-reduced-motion:reduce){
+  .kdv2-orbs i,.kdv2-photo{animation:none}
+  .kdv2-rv{opacity:1;transform:none;transition:none}
+  .btn:hover{transform:none}
+}

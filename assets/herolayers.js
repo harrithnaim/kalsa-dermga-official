@@ -168,29 +168,97 @@
     function wrap01(v) {
       return v - Math.floor(v);
     }
-    function reflect(img, cx, topY, w, h, t, strength) {
-      var slices = 22, sh = h / slices;
+    function reflect(img, cx, topY, w, h, t, strength, srcFrac) {
+      /* srcFrac: only the top part of the image is mirrored (the part
+         above the water); 1 = the whole image. */
+      var slices = 22, sh = h / slices, SH = img.height * (srcFrac || 1);
       for (var i = 0; i < slices; i++) {
         var f = i / (slices - 1);
         var sy = topY + i * sh;
         var off = Math.sin(t * 1.7 + f * 7 + cx * .02) * w * .018 * (.3 + f);
         ctx.globalAlpha = strength * (1 - f) * (1 - f) * .9;
-        ctx.drawImage(img, 0, img.height * (1 - (i + 1) / slices), img.width, img.height / slices, cx - w / 2 + off, sy, w, sh + .7);
+        ctx.drawImage(img, 0, SH * (1 - (i + 1) / slices), img.width, SH / slices, cx - w / 2 + off, sy, w, sh + .7);
       }
       ctx.globalAlpha = 1;
     }
+    /* THE SHIP SITS IN THE WATER, NOT ON IT.
+       The lower part of the hull (SINK of its height) is below the
+       surface: it is cut with a soft fade, a dark band marks the
+       waterline, the bow pushes a white wave and a wake trails off the
+       stern. The ship heaves and pitches gently. The bow faces left and
+       the ship sails left (speed < 0), so the wake runs to the right. */
+    var shipOff = document.createElement('canvas');
+    var sctx = shipOff.getContext ? shipOff.getContext('2d') : null;
+    var SINK = .17;
     function drawShip(s, t) {
-      if (!s.loaded) return;
-      var bx = wrap01(s.x + s.speed * t * (reduced ? 0 : 1));
+      if (!s.loaded || !sctx) return;
+      var m = reduced ? 0 : 1;
+      var bx = wrap01(s.x + s.speed * t * m);
       var p = px(bx, s.y);
       var w = pw(s.w);
       var h = w * (s.img.height / s.img.width);
       if (w < 6) return;
-      var bob = Math.sin(t * .5 + bx * 9) * h * .018;
-      var topY = p.y - h + bob;
-      if (p.x < -w || p.x > W + w) return;
-      ctx.drawImage(s.img, p.x - w / 2, topY, w, h);
-      reflect(s.img, p.x, p.y + bob, w, h * .55, t, s.refl == null ? .3 : s.refl);
+      if (p.x < -w * 1.6 || p.x > W + w) return;
+      var heave = Math.sin(t * .55 + bx * 9) * h * .012 * m;
+      var pitch = Math.sin(t * .42 + 1.3) * .0045 * m;
+      var vis = h * (1 - SINK);                       /* part above the water */
+      /* 1. the hull above the surface, faded into the water at the cut */
+      var ow = Math.ceil(w * DPR), oh = Math.ceil(h * DPR);
+      if (shipOff.width !== ow || shipOff.height !== oh) { shipOff.width = ow; shipOff.height = oh; }
+      sctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      sctx.globalCompositeOperation = 'source-over';
+      sctx.clearRect(0, 0, w, h);
+      sctx.drawImage(s.img, 0, 0, w, h);
+      var fe = Math.max(2, h * .07);
+      var g = sctx.createLinearGradient(0, vis - fe, 0, vis + 1);
+      g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,1)');
+      sctx.globalCompositeOperation = 'destination-out';
+      sctx.fillStyle = g; sctx.fillRect(0, vis - fe, w, h - vis + fe);
+      sctx.globalCompositeOperation = 'source-over';
+      /* 2. reflection of what is above the water, from the waterline down */
+      reflect(shipOff, p.x, p.y + heave, w, h * .5, t, s.refl == null ? .3 : s.refl, (vis - fe) / h);
+      /* 3. wake: foam streaks trailing behind the stern, widening and fading */
+      var stern = p.x + w * .49, wy = p.y + heave;
+      ctx.save();
+      for (var k = 0; k < 7; k++) {
+        var f = k / 6, len = w * (.25 + f * .9);
+        var drift = ((t * 22 * m + k * 37) % (w * .5));
+        ctx.globalAlpha = (.22 - f * .025) * (1 - f * .6);
+        ctx.strokeStyle = 'rgba(214,232,255,1)';
+        ctx.lineWidth = Math.max(.6, h * .018 * (1 - f * .5));
+        ctx.beginPath();
+        var yy = wy + h * .012 + f * h * .05;
+        ctx.moveTo(stern - w * .06 + drift * .2, yy);
+        ctx.quadraticCurveTo(stern + len * .5, yy + Math.sin(t * 1.3 + k) * h * .01, stern + len + drift * .3, yy + f * h * .03);
+        ctx.stroke();
+      }
+      ctx.restore();
+      /* 4. the ship itself, pitching about its waterline */
+      ctx.save();
+      ctx.translate(p.x, wy);
+      ctx.rotate(pitch);
+      ctx.drawImage(shipOff, -w / 2, -vis, w, h);
+      /* dark waterline band hugging the hull */
+      var band = ctx.createLinearGradient(0, -h * .03, 0, h * .03);
+      band.addColorStop(0, 'rgba(4,12,24,0)'); band.addColorStop(.5, 'rgba(4,12,24,.55)'); band.addColorStop(1, 'rgba(4,12,24,0)');
+      ctx.fillStyle = band;
+      ctx.fillRect(-w * .49, -h * .03, w * .97, h * .06);
+      /* bow wave: a white curl pushed ahead of the bow */
+      var bow = -w * .5, puff = .75 + .25 * Math.sin(t * 2.1);
+      var bg = ctx.createRadialGradient(bow + w * .02, 0, 0, bow + w * .02, 0, w * .07);
+      bg.addColorStop(0, 'rgba(225,238,255,' + (.55 * puff) + ')'); bg.addColorStop(1, 'rgba(225,238,255,0)');
+      ctx.fillStyle = bg;
+      ctx.beginPath(); ctx.ellipse(bow + w * .025, h * .005, w * .07, h * .045, 0, 0, Math.PI * 2); ctx.fill();
+      /* thin foam line along the hull at the surface */
+      /* broken, faint foam where the hull meets the water (strongest at the bow) */
+      ctx.strokeStyle = 'rgba(210,228,255,1)'; ctx.lineWidth = Math.max(.5, h * .01);
+      for (var x = 0; x < 1; x += .08) {
+        ctx.globalAlpha = (.26 - x * .2) * (.6 + .4 * Math.sin(t * 2.3 + x * 31));
+        var x0 = bow + w * .02 + x * w * .95, yy0 = h * .006 + Math.sin(t * 2 + x * 18) * h * .004;
+        ctx.beginPath(); ctx.moveTo(x0, yy0); ctx.lineTo(x0 + w * .045, yy0 + Math.sin(t * 2 + x * 18 + 1) * h * .004); ctx.stroke();
+      }
+      ctx.restore();
+      ctx.globalAlpha = 1;
     }
     var off = document.createElement('canvas');
     var octx = off.getContext ? off.getContext('2d') : null;
